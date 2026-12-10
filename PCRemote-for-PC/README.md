@@ -120,10 +120,18 @@ The app adapts when you fold or unfold, without losing your place:
   `PCRemote.exe --reset` on the PC, then remove and re-add the PC in the app.
 - **Offline** means the PC isn't connected: it's off, asleep or has no internet. A clean
   shutdown shows up immediately; a power cut or lost connection within about 45 seconds.
+- The PC repeats "online" every 20 seconds, so a brief connection drop can't leave it
+  showing offline for long.
 - If online/offline seems wrong, check that the PC can reach port 8883 (some company or school
   networks block it).
-- A PC that is completely off can't be turned on from the phone. To get it back after a power
-  cut, turn on "Restore on AC power loss" (or similar) in the PC's BIOS.
+- **Turning a PC on (Wake-on-LAN):** works for a PC on a network cable. PC Remote turns on
+  the Windows settings it needs (fast startup off, "Wake on Magic Packet", "allow this device
+  to wake the computer") and checks them at every boot; you only need to enable **Wake on LAN**
+  (or "Power On by PCI-E") once in the PC's BIOS, and turn **ErP** off if it has it. The phone
+  sends the wake signal over your home Wi-Fi, so it only works when the phone is on the same
+  network as the PC. Setup results are in `pcremote-service.log` (lines `wake-on-LAN:`).
+- To get a PC back after a power cut, turn on "Restore on AC power loss" (or similar) in the
+  PC's BIOS.
 - Commands sent while a PC is off are ignored when it comes back on.
 - Windows may warn about an unknown app the first time: click **More info**, then **Run anyway**.
 - Uninstall: **Settings → Apps → PC Remote → Uninstall**, or run `PCRemote.exe --uninstall`.

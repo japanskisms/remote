@@ -52,7 +52,7 @@ from datetime import datetime
 import psutil
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-VERSION = "4.2"
+VERSION = "4.3"
 APP_NAME = "PC Remote"
 IS_WINDOWS = sys.platform == "win32"
 FROZEN = getattr(sys, "frozen", False)
@@ -74,6 +74,7 @@ AGENT_PORT = 47864            # held by the user agent (also "is the agent alive
 SERVICE_PORT = 47865          # held by the SYSTEM service (also takes local requests)
 SHUTDOWN_DELAY = 30           # seconds, so you can still cancel
 STATUS_EVERY = 60             # live stats for the app (kept by the server as "last seen")
+PRESENCE_EVERY = 20           # re-say "online", in case a late "offline" will overwrote it
 MAX_CLOCK_SKEW = 600          # phone vs PC clock tolerance (anti-replay)
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 TASK_FOLDER = "PCRemote"
@@ -248,8 +249,10 @@ class Link:
             self.connected = True
             log(f"{host}: connected")
             client.subscribe(f"{base}/c", qos=0)
-            client.publish(self.presence, encrypt(key, {"type": "online", "mode": MODE,
-                                                        "time": int(time.time())}), qos=1, retain=True)
+            self.announce()
+            # The server may only now notice our previous (dead) connection and publish its
+            # "offline" will over this "online": say it again a bit later.
+            threading.Timer(6, self.announce).start()
 
         def on_disconnect(client, userdata, flags, reason, props=None):
             if self.connected:
@@ -267,6 +270,14 @@ class Link:
         if self.connected:
             self.client.publish(f"{self.base}/{sub}", encrypt(self.key, obj),
                                 qos=1 if retain else 0, retain=retain)
+
+    def announce(self):
+        """(Re)publishes 'online' (kept by the server). Done every 20 s, so a late 'offline'
+        from an old dropped connection can't leave the app showing offline."""
+        if self.connected:
+            self.client.publish(self.presence, encrypt(self.key, {"type": "online", "mode": MODE,
+                                                                  "time": int(time.time())}),
+                                qos=1, retain=True)
 
     def say_offline(self):
         """Clean exit (shutdown/sleep): mark offline right away instead of waiting."""
@@ -288,6 +299,35 @@ def idle_seconds():
     if ctypes.windll.user32.GetLastInputInfo(ctypes.byref(lii)):
         return int((ctypes.windll.kernel32.GetTickCount() - lii.dwTime) / 1000)
     return None
+
+
+_wol_cache = [0.0, None]
+
+
+def wol_info():
+    """What the phone needs to wake this PC with Wake-on-LAN when it's off: the MAC of the
+    network adapter that reaches the internet (Ethernet preferred) and that network's
+    broadcast address. Refreshed every 10 minutes."""
+    if time.time() - _wol_cache[0] < 600:
+        return _wol_cache[1]
+    info = None
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sk:
+            sk.connect(("8.8.8.8", 80))  # no traffic is sent; just picks the outgoing adapter
+            my_ip = sk.getsockname()[0]
+        for name, addrs in psutil.net_if_addrs().items():
+            ipv4 = [a for a in addrs if a.family == socket.AF_INET and a.address == my_ip]
+            macs = [a.address for a in addrs if a.family == psutil.AF_LINK]
+            if ipv4 and macs:
+                import ipaddress
+                net = ipaddress.IPv4Network(f"{my_ip}/{ipv4[0].netmask or '255.255.255.0'}", strict=False)
+                info = {"mac": macs[0].replace("-", ":").upper(), "ip": my_ip,
+                        "broadcast": str(net.broadcast_address), "adapter": name}
+                break
+    except Exception as e:
+        log(f"wake-on-LAN info: {e}")
+    _wol_cache[:] = [time.time(), info]
+    return info
 
 
 def status(kind="status", note="", **extra):
@@ -317,6 +357,7 @@ def status(kind="status", note="", **extra):
         "idle": idle_seconds(),
         "user": ", ".join(users) if users else "",
         "locked": is_locked(),
+        "wol": wol_info(),
         "os": f"{platform.system()} {platform.release()}",
     }
     s.update(extra)
@@ -1480,6 +1521,67 @@ def set_lock_clock(show):
                 "works without pressing Space.\n\nTo bring the clock back: PCRemote.exe --show-lock-clock")
 
 
+# --------------------------------------------------------------------------- #
+# Wake-on-LAN: let the phone turn the PC on (Ethernet; the BIOS setting is still needed)
+# --------------------------------------------------------------------------- #
+WOL_SETUP_PS = r"""
+$ErrorActionPreference = 'SilentlyContinue'
+# Fast startup makes some network cards ignore the wake signal after shutdown.
+$p = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power'
+if ((Get-ItemProperty $p).HiberbootEnabled -ne 0) {
+  Set-ItemProperty $p -Name HiberbootEnabled -Value 0 -Type DWord; 'fast startup: turned off'
+} else { 'fast startup: already off' }
+$found = $false
+foreach ($a in Get-NetAdapter -Physical | Where-Object { $_.MediaType -eq '802.3' }) {
+  $found = $true
+  "adapter: $($a.Name) - $($a.InterfaceDescription) - $($a.MacAddress) - $($a.Status)"
+  $pm = Get-NetAdapterPowerManagement -Name $a.Name
+  if ($pm -and $pm.WakeOnMagicPacket -ne 'Enabled') {
+    Set-NetAdapterPowerManagement -Name $a.Name -WakeOnMagicPacket Enabled -NoRestart
+    '  wake on magic packet: turned on'
+  } elseif ($pm) { '  wake on magic packet: already on' }
+  # Driver settings, only where the card has them (Realtek: S5WakeOnLan, Intel: EnablePME)
+  foreach ($kw in '*WakeOnMagicPacket', 'S5WakeOnLan', 'EnablePME') {
+    $prop = Get-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword $kw
+    if ($prop) {
+      if ("$($prop.RegistryValue)" -ne '1') {
+        Set-NetAdapterAdvancedProperty -Name $a.Name -RegistryKeyword $kw -RegistryValue 1 -NoRestart
+        "  ${kw}: turned on"
+      } else { "  ${kw}: already on" }
+    }
+  }
+  # "Allow this device to wake the computer"
+  powercfg /deviceenablewake "$($a.InterfaceDescription)" | Out-Null
+  if (powercfg /devicequery wake_armed | Select-String -SimpleMatch $a.InterfaceDescription) {
+    '  allowed to wake the computer: yes'
+  } else { '  allowed to wake the computer: NO (Device Manager > adapter > Power Management)' }
+}
+if (-not $found) { 'no Ethernet adapter found (Wake-on-LAN needs a network cable)' }
+"""
+
+
+def prepare_wake_on_lan():
+    """Admin/SYSTEM: turns on what Windows needs for Wake-on-LAN (only changes what's off)."""
+    if not IS_WINDOWS:
+        return
+    script = base64.b64encode(WOL_SETUP_PS.encode("utf-16-le")).decode()
+    r = run_hidden(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                    "-EncodedCommand", script], timeout=90)
+    for line in (r.stdout or "").splitlines():
+        if line.strip():
+            log("wake-on-LAN: " + line.rstrip()[:200])
+
+
+def wake_on_lan_keeper():
+    """Service side: once per boot (after the network is up), re-checks the Wake-on-LAN
+    settings - Windows updates and driver updates sometimes switch them back off."""
+    time.sleep(60)
+    try:
+        prepare_wake_on_lan()
+    except Exception as e:
+        log(f"wake-on-LAN setup error: {e}")
+
+
 def lock_input_keeper():
     """Service side: has the helper ready as soon as the PC locks (so the first press
     from the phone isn't delayed), and stops it a minute after the PC is unlocked."""
@@ -2068,7 +2170,15 @@ class Server:
         kind = "online"
         locked = None
         last = 0
+        announced = time.time()
         while True:
+            if time.time() - announced >= PRESENCE_EVERY:
+                announced = time.time()
+                for link in self.links:
+                    try:
+                        link.announce()
+                    except Exception as e:
+                        log(f"announce failed on {link.host}: {e}")
             try:
                 now_locked = is_locked() if MODE == "agent" else True
                 if self.active() and (time.time() - last >= STATUS_EVERY or now_locked != locked):
@@ -2206,6 +2316,10 @@ def install_admin(user):
         apply_lock_clock_setting(quiet=False)
     except Exception as e:
         log(f"lock-screen clock setting error: {e}")
+    try:
+        prepare_wake_on_lan()
+    except Exception as e:
+        log(f"wake-on-LAN setup error: {e}")
     run_hidden(["schtasks", "/run", "/tn", f"{TASK_FOLDER}\\Service"])
     run_hidden(["schtasks", "/run", "/tn", f"{TASK_FOLDER}\\Agent"])
 
@@ -2363,9 +2477,12 @@ def run_forever(port):
         threading.Thread(target=agent_watchdog, daemon=True).start()
         threading.Thread(target=lock_input_keeper, daemon=True).start()
         threading.Thread(target=lock_clock_keeper, daemon=True).start()
+        threading.Thread(target=wake_on_lan_keeper, daemon=True).start()
+    server = None
     while True:
         try:
-            Server(code).serve()
+            server = server or Server(code)  # one set of connections per process
+            server.serve()
         except Exception as e:
             log(f"crashed, restarting: {e}")
             time.sleep(5)

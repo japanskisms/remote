@@ -189,7 +189,7 @@
 
     const-string v1, "Contacting your PC\u2026"
 
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 560
     iget-object v0, p0, Lcom/pcremote/app/MainActivity$12;->this$0:Lcom/pcremote/app/MainActivity;

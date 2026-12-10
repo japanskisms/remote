@@ -128,10 +128,10 @@
 
     if-eqz v0, :cond_4e
 
-    const-string v0, "\u270a Release"
+    const-string v0, "Release"
 
     :goto_42
-    invoke-virtual {v1, v0}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v1, v0}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 908
     return-void
@@ -156,7 +156,7 @@
 
     .line 907
     :cond_4e
-    const-string v0, "\u270a Drag"
+    const-string v0, "Drag"
 
     goto :goto_42
 .end method

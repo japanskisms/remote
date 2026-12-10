@@ -101,7 +101,7 @@
 
     .prologue
     .line 62
-    const-string v0, "#0F172A"
+    const-string v0, "#101114"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -110,7 +110,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->BG:I
 
     .line 63
-    const-string v0, "#1E293B"
+    const-string v0, "#1C1D22"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -119,7 +119,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->CARD:I
 
     .line 64
-    const-string v0, "#334155"
+    const-string v0, "#2A2B31"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -128,7 +128,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->CARD2:I
 
     .line 65
-    const-string v0, "#F1F5F9"
+    const-string v0, "#ECEDEF"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -137,7 +137,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->TEXT:I
 
     .line 66
-    const-string v0, "#94A3B8"
+    const-string v0, "#9A9BA3"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -146,7 +146,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->MUTED:I
 
     .line 67
-    const-string v0, "#22C55E"
+    const-string v0, "#2FB57A"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -155,7 +155,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->GREEN:I
 
     .line 68
-    const-string v0, "#EF4444"
+    const-string v0, "#E5484D"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -164,7 +164,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->RED:I
 
     .line 69
-    const-string v0, "#F59E0B"
+    const-string v0, "#D9962B"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -173,7 +173,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->AMBER:I
 
     .line 70
-    const-string v0, "#3B82F6"
+    const-string v0, "#4C7DFF"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -182,7 +182,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->BLUE:I
 
     .line 71
-    const-string v0, "#7C3AED"
+    const-string v0, "#8B6CF0"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -191,7 +191,7 @@
     sput v0, Lcom/pcremote/app/MainActivity;->PURPLE:I
 
     .line 72
-    const-string v0, "#64748B"
+    const-string v0, "#5E6068"
 
     invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
 
@@ -711,7 +711,7 @@
     invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 1654
-    invoke-virtual {v2, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v2, p1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v2
 
@@ -945,7 +945,7 @@
     invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 1758
-    invoke-virtual {v0, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, p1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 1759
     const/4 v1, 0x0
@@ -963,16 +963,24 @@
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextSize(F)V
 
     .line 1762
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/pcremote/app/Style;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setTypeface(Landroid/graphics/Typeface;)V
 
     .line 1763
-    invoke-virtual {p0, v4}, Lcom/pcremote/app/MainActivity;->dp(I)I
+    const/16 v1, 0x10
+
+    invoke-virtual {p0, v1}, Lcom/pcremote/app/MainActivity;->dp(I)I
 
     move-result v1
 
     invoke-virtual {p0, p2, v1}, Lcom/pcremote/app/MainActivity;->rounded(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/pcremote/app/Style;->background(Landroid/graphics/drawable/Drawable;)Landroid/graphics/drawable/Drawable;
 
     move-result-object v1
 
@@ -1281,7 +1289,7 @@
     iput v0, p1, Lcom/pcremote/app/MainActivity$Pc;->color:I
 
     .line 301
-    const-string v0, "\ud83d\udd12 Locked"
+    const-string v0, "Locked"
 
     iput-object v0, p1, Lcom/pcremote/app/MainActivity$Pc;->state:Ljava/lang/String;
 
@@ -1296,7 +1304,7 @@
 
     if-eqz v0, :cond_5c
 
-    const-string v0, "Tap \ud83d\udd13 Unlock and use your fingerprint"
+    const-string v0, "Tap Unlock and use your fingerprint"
 
     .line 303
     :goto_59
@@ -1463,7 +1471,7 @@
 
     if-eqz v0, :cond_ed
 
-    const-string v0, "Tap \ud83d\udd13 Unlock to sign in"
+    const-string v0, "Tap Unlock to sign in"
 
     :goto_e9
     iput-object v0, p1, Lcom/pcremote/app/MainActivity$Pc;->sub:Ljava/lang/String;
@@ -1667,12 +1675,12 @@
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 1675
-    invoke-virtual {v0, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, p1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
     .line 1676
-    invoke-virtual {v0, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, p2}, Lcom/pcremote/app/Style;->setMessage(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
@@ -2254,7 +2262,7 @@
 
     if-nez v0, :cond_42
 
-    const-string v0, "\u274c No connection to the internet relay right now. Retrying\u2026"
+    const-string v0, "No connection to the internet relay right now. Retrying\u2026"
 
     :goto_3c
     invoke-virtual {p0, v0}, Lcom/pcremote/app/MainActivity;->showReply(Ljava/lang/String;)V
@@ -2276,7 +2284,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "\u274c "
+    const-string v1, ""
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2325,7 +2333,7 @@
     if-eqz v4, :cond_81
 
     .line 1225
-    const-string v0, "\ud83d\udcf8 Screenshot received"
+    const-string v0, "Screenshot received"
 
     invoke-virtual {p0, v0}, Lcom/pcremote/app/MainActivity;->showReply(Ljava/lang/String;)V
 
@@ -2355,7 +2363,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\ud83e\ude9f "
+    const-string v2, ""
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2496,7 +2504,7 @@
 
     .line 1231
     :cond_110
-    const-string v0, "\u2705 "
+    const-string v0, ""
 
     goto :goto_e5
 
@@ -2981,11 +2989,11 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0, p1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, p1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    invoke-virtual {v0, p2}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, p2}, Lcom/pcremote/app/Style;->setMessage(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
@@ -3144,7 +3152,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\ud83c\udfa4 \u201c"
+    const-string v2, "\u201c"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3445,7 +3453,7 @@
     const-string v2, "PC Remote crashed last time"
 
     .line 122
-    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v1, v2}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
@@ -3468,7 +3476,7 @@
     move-result-object v0
 
     .line 123
-    invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v1, v0}, Lcom/pcremote/app/Style;->setMessage(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
@@ -3620,7 +3628,7 @@
     iget-object v1, p1, Lcom/pcremote/app/MainActivity$Pc;->name:Ljava/lang/String;
 
     .line 478
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
@@ -3839,7 +3847,7 @@
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 454
-    const-string v1, "\ud83d\udd13"
+    const-string v1, "Unlock"
 
     sget v2, Lcom/pcremote/app/MainActivity;->AMBER:I
 
@@ -4004,7 +4012,7 @@
     iget-object v0, v0, Lcom/pcremote/app/MainActivity$Pc;->name:Ljava/lang/String;
 
     :goto_39
-    invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v2, v0}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
@@ -4012,41 +4020,41 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
-    const-string v3, "\ud83d\udd13  Unlock with fingerprint"
+    const-string v3, "Unlock with fingerprint"
 
     aput-object v3, v2, v4
 
-    const-string v3, "\u23fb  Shut down"
+    const-string v3, "Shut down"
 
     aput-object v3, v2, v5
 
-    const-string v3, "\u21bb  Restart"
+    const-string v3, "Restart"
 
     aput-object v3, v2, v6
 
-    const-string v3, "\ud83d\ude34  Sleep"
+    const-string v3, "Sleep"
 
     aput-object v3, v2, v7
 
-    const-string v3, "\ud83c\udf19  Hibernate"
+    const-string v3, "Hibernate"
 
     aput-object v3, v2, v8
 
     const/4 v3, 0x5
 
-    const-string v4, "\ud83d\udd12  Lock"
+    const-string v4, "Lock"
 
     aput-object v4, v2, v3
 
     const/4 v3, 0x6
 
-    const-string v4, "\ud83d\udeaa  Sign out"
+    const-string v4, "Sign out"
 
     aput-object v4, v2, v3
 
     const/4 v3, 0x7
 
-    const-string v4, "\u270b  Cancel shutdown/restart"
+    const-string v4, "Cancel shutdown/restart"
 
     aput-object v4, v2, v3
 
@@ -4218,7 +4226,7 @@
     move-result-object v2
 
     .line 342
-    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v1, v2}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 344
     const-string v1, "unlock"
@@ -4311,7 +4319,7 @@
 
     iget-object v1, v1, Lcom/pcremote/app/MainActivity$Pc;->state:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 351
     iget-object v0, p0, Lcom/pcremote/app/MainActivity;->subText:Landroid/widget/TextView;
@@ -4324,7 +4332,7 @@
 
     iget-object v1, v1, Lcom/pcremote/app/MainActivity$Pc;->sub:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 352
     :cond_e2
@@ -4340,7 +4348,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 354
     :cond_f1
@@ -4410,7 +4418,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "\ud83e\udd14 Didn\'t understand \u201c"
+    const-string v1, "Didn\'t understand \u201c"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4613,11 +4621,9 @@
 
     .prologue
     .line 1721
-    invoke-virtual {p1}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+    move-object v0, p1
 
-    move-result-object v0
-
-    const/16 v1, 0xd
+    const/16 v1, 0xe
 
     sget v2, Lcom/pcremote/app/MainActivity;->MUTED:I
 
@@ -4628,9 +4634,6 @@
     move-result-object v0
 
     .line 1722
-    const v1, 0x3da3d70a    # 0.08f
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     .line 1723
     const/4 v1, 0x4
@@ -4693,7 +4696,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "\u23f3 "
+    const-string v1, ""
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4853,7 +4856,7 @@
     const-string v3, "Fingerprint unlock"
 
     .line 1541
-    invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v1, v3}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
@@ -5579,7 +5582,7 @@
 
     .line 422
     :cond_d0
-    const-string v0, "\uff0b  Add a PC"
+    const-string v0, "Add a PC"
 
     sget v1, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -5970,7 +5973,7 @@
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 901
-    const-string v1, "\u270a Drag"
+    const-string v1, "Drag"
 
     sget v5, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7233,7 +7236,7 @@
     invoke-virtual {v2, v5, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 664
-    const-string v6, "\u27a4"
+    const-string v6, "Send"
 
     sget v7, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -7350,7 +7353,7 @@
 
     new-array v2, v2, [Landroid/widget/Button;
 
-    const-string v5, "\u23fb Shut down"
+    const-string v5, "Shut down"
 
     sget v6, Lcom/pcremote/app/MainActivity;->RED:I
 
@@ -7367,7 +7370,7 @@
 
     aput-object v5, v2, v3
 
-    const-string v5, "\u21bb Restart"
+    const-string v5, "Restart"
 
     sget v6, Lcom/pcremote/app/MainActivity;->AMBER:I
 
@@ -7386,7 +7389,7 @@
 
     const/4 v5, 0x2
 
-    const-string v6, "\ud83d\ude34 Sleep"
+    const-string v6, "Sleep"
 
     sget v7, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -7403,7 +7406,7 @@
 
     aput-object v6, v2, v5
 
-    const-string v5, "\ud83d\udd12 Lock"
+    const-string v5, "Lock"
 
     sget v6, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -7422,7 +7425,7 @@
 
     aput-object v5, v2, v12
 
-    const-string v5, "\ud83d\udeaa Sign out"
+    const-string v5, "Sign out"
 
     sget v6, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -7441,7 +7444,7 @@
 
     const/4 v5, 0x5
 
-    const-string v6, "\u270b Cancel"
+    const-string v6, "Cancel"
 
     sget v7, Lcom/pcremote/app/MainActivity;->GREY:I
 
@@ -7481,7 +7484,7 @@
 
     new-array v2, v2, [Landroid/widget/Button;
 
-    const-string v5, "\ud83d\udd09 Vol \u2212"
+    const-string v5, "Volume \u2212"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7500,7 +7503,7 @@
 
     aput-object v5, v2, v3
 
-    const-string v5, "\ud83d\udd07 Mute"
+    const-string v5, "Mute"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7521,7 +7524,7 @@
 
     const/4 v5, 0x2
 
-    const-string v6, "\ud83d\udd0a Vol +"
+    const-string v6, "Volume +"
 
     sget v7, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7540,7 +7543,7 @@
 
     aput-object v6, v2, v5
 
-    const-string v5, "\u23ee Prev"
+    const-string v5, "Previous"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7559,7 +7562,7 @@
 
     aput-object v5, v2, v12
 
-    const-string v5, "\u23ef Play"
+    const-string v5, "Play / Pause"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7580,7 +7583,7 @@
 
     const/4 v5, 0x5
 
-    const-string v6, "\u23ed Next"
+    const-string v6, "Next"
 
     sget v7, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7874,7 +7877,7 @@
 
     new-array v1, v1, [Landroid/widget/Button;
 
-    const-string v2, "\ud83d\udcf8 Screenshot"
+    const-string v2, "Screenshot"
 
     sget v5, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7893,7 +7896,7 @@
 
     aput-object v2, v1, v3
 
-    const-string v2, "\ud83e\ude9f Open apps"
+    const-string v2, "Open apps"
 
     sget v5, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7914,7 +7917,7 @@
 
     const/4 v2, 0x2
 
-    const-string v5, "\ud83d\udda5 Desktop"
+    const-string v5, "Desktop"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7933,7 +7936,7 @@
 
     aput-object v5, v1, v2
 
-    const-string v2, "\u2328 Type text"
+    const-string v2, "Type text"
 
     sget v5, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7948,7 +7951,7 @@
 
     aput-object v2, v1, v12
 
-    const-string v2, "\ud83d\udcac Message"
+    const-string v2, "Message"
 
     sget v5, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7965,7 +7968,7 @@
 
     const/4 v2, 0x5
 
-    const-string v5, "\ud83c\udf19 Screen off"
+    const-string v5, "Screen off"
 
     sget v6, Lcom/pcremote/app/MainActivity;->CARD2:I
 
@@ -7992,7 +7995,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 760
-    const-string v1, "\u27f3  Refresh status"
+    const-string v1, "Refresh status"
 
     sget v2, Lcom/pcremote/app/MainActivity;->CARD:I
 
@@ -8085,7 +8088,7 @@
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
     .line 773
-    const-string v0, "\ud83d\uddb1  Mouse"
+    const-string v0, "Mouse"
 
     sget v5, Lcom/pcremote/app/MainActivity;->BLUE:I
 
@@ -8101,7 +8104,7 @@
     invoke-virtual {v0, v5}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 777
-    const-string v5, "\ud83c\udfa4  Voice"
+    const-string v5, "Voice"
 
     sget v6, Lcom/pcremote/app/MainActivity;->PURPLE:I
 
@@ -8117,7 +8120,7 @@
     invoke-virtual {v5, v6}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 781
-    const-string v6, "\u23fb  Power"
+    const-string v6, "Power"
 
     sget v7, Lcom/pcremote/app/MainActivity;->RED:I
 
@@ -8133,7 +8136,7 @@
     invoke-virtual {v6, v7}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 785
-    const-string v7, "\ud83d\udd13  Unlock"
+    const-string v7, "Unlock"
 
     sget v8, Lcom/pcremote/app/MainActivity;->AMBER:I
 
@@ -8267,7 +8270,7 @@
 
     iget-object v0, p0, Lcom/pcremote/app/MainActivity;->replyText:Landroid/widget/TextView;
 
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, p1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 1258
     :cond_13
@@ -8755,7 +8758,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v4, v0}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
@@ -9379,7 +9382,7 @@
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     .line 1713
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-static {v0, p1}, Lcom/pcremote/app/Style;->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V
 
     .line 1714
     int-to-float v1, p2
@@ -9392,7 +9395,9 @@
     .line 1716
     if-eqz p4, :cond_16
 
-    sget-object v1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+    invoke-static {}, Lcom/pcremote/app/Style;->medium()Landroid/graphics/Typeface;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
@@ -9408,7 +9413,7 @@
     .line 1690
     const/4 v0, 0x1
 
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-static {p0, p1, v0}, Lcom/pcremote/app/Style;->makeToast(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 
@@ -9466,7 +9471,7 @@
     move-result-object v1
 
     .line 1513
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 

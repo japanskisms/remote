@@ -76,7 +76,7 @@
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "\ud83d\udd13 Unlocking "
+    const-string v2, "Unlocking "
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -95,14 +95,14 @@
     move-result-object v1
 
     .line 1468
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setTitle(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    const-string v1, "\u2713 Fingerprint OK\n\nThe PC is entering your PIN/password\u2026"
+    const-string v1, "Fingerprint OK\n\nThe PC is entering your PIN/password\u2026"
 
     .line 1469
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    invoke-static {v0, v1}, Lcom/pcremote/app/Style;->setMessage(Landroid/app/AlertDialog$Builder;Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 

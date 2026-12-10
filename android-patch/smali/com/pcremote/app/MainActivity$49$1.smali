@@ -94,7 +94,7 @@
 
     move-result-object v2
 
-    const-string v3, " is locked, tap \ud83d\udd13 Unlock (or say \u201cunlock\u201d) and touch the sensor."
+    const-string v3, " is locked. Tap Unlock (or say \u201cunlock\u201d) and touch the sensor."
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

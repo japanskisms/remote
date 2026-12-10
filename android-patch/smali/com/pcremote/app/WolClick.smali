@@ -28,7 +28,7 @@
 # Adds the button under "Refresh status" on a PC's screen.
 .method static addButton(Lcom/pcremote/app/MainActivity;Landroid/widget/LinearLayout;Lcom/pcremote/app/MainActivity$Pc;)V
     .locals 4
-    const-string v0, "⚡  Turn on PC (Wake-on-LAN)"
+    const-string v0, "Turn on PC"
     sget v1, Lcom/pcremote/app/MainActivity;->CARD:I
     invoke-virtual {p0, v0, v1}, Lcom/pcremote/app/MainActivity;->button(Ljava/lang/String;I)Landroid/widget/Button;
     move-result-object v0
@@ -188,7 +188,7 @@
 
     new-instance v0, Ljava/lang/StringBuilder;
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-    const-string v2, "⚡ Wake signal sent to "
+    const-string v2, "Wake signal sent to "
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     const-string v2, ". The PC should turn on in a few seconds. (Your phone must be on the same Wi-Fi as the PC.)"

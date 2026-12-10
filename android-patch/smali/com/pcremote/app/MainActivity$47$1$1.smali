@@ -65,7 +65,7 @@
 
     if-nez v0, :cond_5b
 
-    const-string v0, "\u274c No internet connection right now."
+    const-string v0, "No internet connection right now."
 
     .line 1488
     :cond_10
@@ -111,7 +111,7 @@
 
     iget-object v1, v1, Lcom/pcremote/app/MainActivity$47$1;->val$progress:Landroid/app/AlertDialog;
 
-    invoke-virtual {v1, v0}, Landroid/app/AlertDialog;->setMessage(Ljava/lang/CharSequence;)V
+    invoke-static {v1, v0}, Lcom/pcremote/app/Style;->setDialogMessage(Landroid/app/AlertDialog;Ljava/lang/CharSequence;)V
 
     .line 1491
     iget-object v0, p0, Lcom/pcremote/app/MainActivity$47$1$1;->val$r:Lorg/json/JSONObject;
@@ -156,7 +156,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "\u274c "
+    const-string v1, ""
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
